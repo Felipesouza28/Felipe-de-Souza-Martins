@@ -29,13 +29,15 @@
   }
 
 
-  // Background parallax: move decorative layers only, never the content.
+  // Parallax decorativo: apenas as camadas de fundo se movimentam.
   const parallaxItems = Array.from(document.querySelectorAll("[data-parallax]"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let parallaxFrame = 0;
+  let parallaxFrame = null;
+  let parallaxActive = false;
 
   const updateParallax = () => {
-    parallaxFrame = 0;
+    parallaxFrame = null;
+
     if (reduceMotion.matches) {
       parallaxItems.forEach((item) => { item.style.transform = "none"; });
       return;
@@ -47,6 +49,7 @@
     parallaxItems.forEach((item) => {
       const scene = item.closest(".parallax-scene");
       if (!scene) return;
+
       const rect = scene.getBoundingClientRect();
       if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
 
@@ -59,16 +62,47 @@
   };
 
   const requestParallaxUpdate = () => {
-    if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
+    if (parallaxFrame === null) {
+      parallaxFrame = window.requestAnimationFrame(updateParallax);
+    }
   };
 
-  if (parallaxItems.length && !reduceMotion.matches) {
+  const startParallax = () => {
+    if (parallaxActive || reduceMotion.matches) return;
+    parallaxActive = true;
     window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
     window.addEventListener("resize", requestParallaxUpdate, { passive: true });
-    reduceMotion.addEventListener?.("change", requestParallaxUpdate);
     requestParallaxUpdate();
+  };
+
+  const stopParallax = () => {
+    if (parallaxActive) {
+      window.removeEventListener("scroll", requestParallaxUpdate);
+      window.removeEventListener("resize", requestParallaxUpdate);
+      parallaxActive = false;
+    }
+    if (parallaxFrame !== null) {
+      window.cancelAnimationFrame(parallaxFrame);
+      parallaxFrame = null;
+    }
+    parallaxItems.forEach((item) => { item.style.transform = "none"; });
+  };
+
+  if (parallaxItems.length) {
+    const syncParallaxPreference = () => {
+      if (reduceMotion.matches) stopParallax();
+      else startParallax();
+    };
+
+    if (typeof reduceMotion.addEventListener === "function") {
+      reduceMotion.addEventListener("change", syncParallaxPreference);
+    } else if (typeof reduceMotion.addListener === "function") {
+      reduceMotion.addListener(syncParallaxPreference);
+    }
+
+    syncParallaxPreference();
   }
 
-    const year = document.querySelector("[data-current-year]");
+  const year = document.querySelector("[data-current-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
