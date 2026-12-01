@@ -41,6 +41,6 @@ Depois, abra `http://localhost:8000`.
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages a cada atualização da branch `main`. Os arquivos-base são mantidos em `portfolio-source/` e montados pelo workflow antes do deploy.
+O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages a cada atualização da branch `main`, copiando diretamente `index.html`, `css/portfolio.css`, `js/main.js` e `favicon.svg` para o pacote de publicação.
 
 O formulário de contato utiliza `mailto:` e não depende de backend.
