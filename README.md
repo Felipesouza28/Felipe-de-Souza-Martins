@@ -18,8 +18,8 @@ Atuação profissional com criação, ajustes e manutenção de páginas em **Wo
 
 ## Projetos em destaque
 
-- [ClimaGestão](https://felipesouza28.github.io/Painel-de-Controle-Dashboard/) — protótipo de painel para gestão de clientes de empresas de climatização.
-- [Itechub](https://felipesouza28.github.io/Itechub/) — plataforma acadêmica para localizar e conhecer assistências técnicas.
+- [ClimaGestão](https://felipesouza28.github.io/Painel-de-Controle-Dashboard-/) — protótipo de painel para gestão de clientes de empresas de climatização.
+- [Itechub](https://felipesouza28.github.io/Itechub_/) — plataforma acadêmica para localizar e conhecer assistências técnicas.
 - [MatchBook](https://felipesouza28.github.io/match_book/) — protótipo acadêmico de catálogo e proposta de troca de livros.
 
 ## Estrutura do portfólio
