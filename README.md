@@ -1,21 +1,46 @@
-# Felipe de Souza Martins — Portfólio
+# Felipe Martins — Portfólio
 
 Portfólio pessoal de desenvolvimento web, publicado com GitHub Pages.
 
-## Tecnologias
-- HTML
-- CSS
-- JavaScript
+**Site:** https://felipesouza28.github.io/Felipe-de-Souza-Martins/
 
-## Projetos
-- [ClimaGestão](https://felipesouza28.github.io/Painel-de-Controle-Dashboard-/)
-- [Itechub](https://felipesouza28.github.io/Itechub_/)
-- [MatchBook](https://felipesouza28.github.io/match_book/)
+## Perfil
 
-## Publicação automática
-O workflow em `.github/workflows/pages.yml` reconstrói o pacote de arquivos estáticos e publica no GitHub Pages a cada atualização da branch `main`.
+Atuação profissional com criação, ajustes e manutenção de páginas em **WordPress e Elementor**. Desenvolvimento de projetos front-end com **HTML, CSS e JavaScript**.
 
-O código-fonte do site está empacotado em `portfolio-source/part-*.b64`; o workflow concatena as partes, extrai o arquivo e publica os arquivos estáticos. O formulário de contato usa `mailto:` e não depende de backend.
+## Tecnologias e práticas
 
-## Ativação inicial
-No repositório, abra **Settings → Pages** e selecione **GitHub Actions** em **Build and deployment → Source**. Depois disso, cada commit na branch `main` dispara a publicação.
+- WordPress e Elementor
+- HTML, CSS e JavaScript
+- Git e GitHub
+- Layout responsivo
+- SEO on-page em aprimoramento
+
+## Projetos em destaque
+
+- [ClimaGestão](https://felipesouza28.github.io/Painel-de-Controle-Dashboard/) — protótipo de painel para gestão de clientes de empresas de climatização.
+- [Itechub](https://felipesouza28.github.io/Itechub/) — plataforma acadêmica para localizar e conhecer assistências técnicas.
+- [MatchBook](https://felipesouza28.github.io/match_book/) — protótipo acadêmico de catálogo e proposta de troca de livros.
+
+## Estrutura do portfólio
+
+- `index.html` — conteúdo e estrutura da página.
+- `css/portfolio.css` — estilos, responsividade e efeitos visuais.
+- `js/main.js` — navegação mobile, parallax com respeito à preferência por movimento reduzido e ano do rodapé.
+- `favicon.svg` — ícone do portfólio.
+
+## Desenvolvimento local
+
+Com Python instalado, execute na raiz do repositório:
+
+```bash
+python -m http.server 8000
+```
+
+Depois, abra `http://localhost:8000`.
+
+## Publicação
+
+O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages a cada atualização da branch `main`. Os arquivos-base são mantidos em `portfolio-source/` e montados pelo workflow antes do deploy.
+
+O formulário de contato utiliza `mailto:` e não depende de backend.
