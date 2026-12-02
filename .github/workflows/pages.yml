@@ -25,6 +25,12 @@ jobs:
         uses: actions/checkout@v6
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Instalar dependência para gerar currículo
+        run: python -m pip install --disable-pip-version-check reportlab
       - name: Preparar arquivos do site
         shell: bash
         run: |
@@ -34,7 +40,7 @@ jobs:
           cp css/portfolio.css _site/css/portfolio.css
           cp js/main.js _site/js/main.js
           cp favicon.svg _site/favicon.svg
-          base64 --decode assets/curriculo.pdf.b64 > _site/curriculo.pdf
+          python scripts/build_cv.py _site/curriculo.pdf
           touch _site/.nojekyll
 
           test -s _site/index.html

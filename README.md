@@ -48,4 +48,4 @@ O formulário de contato utiliza `mailto:` e não depende de backend.
 
 ## Currículo
 
-O currículo público em PDF é gerado durante a publicação do GitHub Pages a partir de `assets/curriculo.pdf.b64` e fica disponível em [curriculo.pdf](https://felipesouza28.github.io/Felipe-de-Souza-Martins/curriculo.pdf).
+O currículo público em PDF é gerado durante a publicação do GitHub Pages pelo script `scripts/build_cv.py` e fica disponível em [curriculo.pdf](https://felipesouza28.github.io/Felipe-de-Souza-Martins/curriculo.pdf).
