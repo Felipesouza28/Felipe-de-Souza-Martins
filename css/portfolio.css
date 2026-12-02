@@ -1092,3 +1092,53 @@ button { font: inherit; }
     padding-top: .35rem;
   }
 }
+
+
+/* Two direct contact channels in the main contact panel */
+.contact-methods {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 1.1rem;
+  align-items: start;
+  margin-top: .8rem;
+}
+.contact-method {
+  min-width: 0;
+}
+.contact-method-label {
+  display: block;
+  margin-bottom: .3rem;
+  color: #9EB1CE;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.contact-method .contact-email {
+  margin-top: 0;
+  font-size: clamp(.88rem, 1.25vw, 1.12rem);
+  letter-spacing: -.035em;
+}
+.contact-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  max-width: 100%;
+  color: #FFFFFF;
+  font: 800 clamp(.9rem, 1.25vw, 1.12rem)/1.35 var(--display);
+  letter-spacing: -.035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.contact-phone span {
+  color: var(--cyan);
+}
+.contact-phone:hover,
+.contact-phone:focus-visible {
+  color: #AFC2FF;
+}
+@media (max-width: 48rem) {
+  .contact-methods {
+    grid-template-columns: 1fr;
+    gap: .9rem;
+  }
+}
