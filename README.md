@@ -22,12 +22,36 @@ Atuação profissional com criação, ajustes e manutenção de páginas em **Wo
 - [Itechub](https://felipesouza28.github.io/Itechub_/) — plataforma acadêmica para localizar e conhecer assistências técnicas.
 - [MatchBook](https://felipesouza28.github.io/match_book/) — protótipo acadêmico de catálogo e proposta de troca de livros.
 
-## Estrutura do portfólio
+## Estrutura do repositório
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── css/
+│   └── portfolio.css
+├── js/
+│   └── main.js
+├── scripts/
+│   └── build_cv.py
+├── .nojekyll
+├── README.md
+├── favicon.svg
+└── index.html
+```
+
+### Arquivos e pastas
 
 - `index.html` — conteúdo e estrutura da página.
-- `css/portfolio.css` — estilos, responsividade e efeitos visuais.
-- `js/main.js` — navegação mobile, parallax com respeito à preferência por movimento reduzido e ano do rodapé.
+- `css/portfolio.css` — estilos, responsividade, animações e efeitos visuais.
+- `js/main.js` — menu mobile, parallax com respeito à preferência por movimento reduzido e ano automático no rodapé.
+- `scripts/build_cv.py` — gera o currículo em PDF durante a publicação.
 - `favicon.svg` — ícone do portfólio.
+- `.github/workflows/pages.yml` — prepara e publica os arquivos no GitHub Pages.
+- `.nojekyll` — informa ao GitHub Pages para não processar o site com Jekyll.
+
+O PDF `curriculo.pdf` é gerado dentro do pacote de publicação; ele não precisa ficar versionado como arquivo separado na raiz.
 
 ## Desenvolvimento local
 
@@ -37,15 +61,14 @@ Com Python instalado, execute na raiz do repositório:
 python -m http.server 8000
 ```
 
-Depois, abra `http://localhost:8000`.
+Depois, acesse [http://localhost:8000](http://localhost:8000).
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages a cada atualização da branch `main`, copiando diretamente `index.html`, `css/portfolio.css`, `js/main.js` e `favicon.svg` para o pacote de publicação.
+Cada atualização na branch `main` aciona o workflow `.github/workflows/pages.yml`. Ele copia os arquivos necessários, gera o currículo com `scripts/build_cv.py` e publica o resultado no GitHub Pages.
 
-O formulário de contato utiliza `mailto:` e não depende de backend.
-
+O formulário de contato utiliza `mailto:` e o botão de WhatsApp abre uma conversa diretamente pelo link do WhatsApp.
 
 ## Currículo
 
-O currículo público em PDF é gerado durante a publicação do GitHub Pages pelo script `scripts/build_cv.py` e fica disponível em [curriculo.pdf](https://felipesouza28.github.io/Felipe-de-Souza-Martins/curriculo.pdf).
+O currículo público é disponibilizado em [curriculo.pdf](https://felipesouza28.github.io/Felipe-de-Souza-Martins/curriculo.pdf).
